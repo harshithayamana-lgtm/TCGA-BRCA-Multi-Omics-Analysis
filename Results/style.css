@@ -1,0 +1,72 @@
+
+/* Overall document */
+  body {
+    font-family: "Arial", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #333333;
+      max-width: 1100px;
+    margin: auto;
+    padding: 30px;
+  }
+
+/* Main title */
+  .title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 35px;
+  }
+
+/* Section headings */
+  h1 {
+    margin-top: 55px;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+  }
+
+h2 {
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+/* Paragraphs */
+  p {
+    margin-bottom: 18px;
+  }
+
+/* Lists */
+  ul, ol {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+
+/* Code chunks */
+  pre {
+    margin-top: 18px;
+    margin-bottom: 25px;
+    padding: 15px;
+    border-radius: 6px;
+  }
+
+/* Tables */
+  table {
+    margin-top: 20px;
+    margin-bottom: 30px;
+  }
+
+/* Figures */
+  .figure {
+    margin-top: 25px;
+    margin-bottom: 40px;
+  }
+
+img {
+  max-width: 100%;
+  height: auto;
+}

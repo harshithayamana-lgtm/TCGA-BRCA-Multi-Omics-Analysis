@@ -1,0 +1,93 @@
+
+# Integrative Multi-Omics Analysis of Breast Cancer Using TCGA-BRCA
+
+**Independent Bioinformatics Project**
+
+## Project Overview
+
+This project aims to investigate the molecular landscape of breast cancer through an integrative analysis of multiple biological data types obtained from The Cancer Genome Atlas (TCGA-BRCA) project.
+
+The analysis incorporates four layers of biological information:
+
+- **Genomics:** Somatic mutation profiles.
+- **Transcriptomics:** Gene expression profiles obtained through RNA sequencing.
+- **Proteomics:** Protein abundance measurements obtained through Reverse Phase Protein Arrays (RPPA).
+- **Clinical data:** Patient-level clinical characteristics and survival information.
+
+### Primary Objective
+
+To integrate molecular and clinical datasets using shared TCGA patient identifiers and investigate relationships between genomic alterations, gene expression, protein abundance, and clinical outcomes to gain insights into breast cancer biology.
+
+## 1. Data Sources and Dataset Information
+
+All datasets are obtained from the Genomic Data Commons (GDC) Data Portal, specifically the TCGA-BRCA project.
+
+The following data types are included:
+
+| Biological Layer | GDC Data Category | Data Type | Workflow |
+|---|---|---|---|
+| Genomics | Simple Nucleotide Variation | Masked Somatic Mutation | Aliquot Ensemble Somatic Variant Merging and Masking |
+| Transcriptomics | Transcriptome Profiling | Gene Expression Quantification | STAR - Counts |
+| Proteomics | Proteome Profiling | Protein Expression Quantification | RPPA |
+| Clinical | Clinical | Clinical Information | GDC Clinical Data |
+
+## 2. Analysis Workflow
+
+### 2.1 Data Acquisition and Patient Selection
+
+**Script:** `01_data_acquisition.R`
+
+**Purpose:**
+
+To retrieve publicly available TCGA-BRCA mutation, gene expression, protein abundance, and clinical datasets, followed by patient-level matching to identify a common cohort represented across all four data types.
+
+**Sample Selection Criteria:**
+
+- Gene expression and RPPA datasets were restricted to primary tumour samples to maintain consistency in sample selection across the molecular datasets.
+- Clinical PDF files were excluded during file filtering.
+
+**Output:**
+
+The downloaded TCGA-BRCA datasets and their associated metadata, restricted to the selected common patient cohort.
+
+### 2.2 Data Preprocessing and Preparation
+
+**Script:** `02_data_preprocessing.R`
+
+**Purpose:**
+
+To prepare the downloaded TCGA-BRCA datasets for downstream analysis.
+
+The downloaded datasets were processed and the prepared datasets were inspected to understand their structure and dimensions before proceeding with individual analyses.
+
+**Output:**
+
+Four prepared datasets representing the genomic, transcriptomic, proteomic, and clinical layers, ready for downstream analysis.
+
+### 2.3 Somatic Mutation Analysis
+
+**Script:** `03_mutation_analysis.R`
+
+**Purpose:**
+
+To investigate somatic mutation patterns in selected breast cancer-associated genes within the TCGA-BRCA cohort.
+
+Five breast cancer-associated genes (TP53, PIK3CA, BRCA1, BRCA2, and PTEN) were selected based on their biological relevance.
+
+**Output:**
+
+An overview of mutation patterns across the selected genes, including mutation frequencies and the number of patients carrying mutations in each gene.
+
+### 2.4 Mutation–Expression Integration
+
+**Script:** `04_mutation_expression_integration.R`
+
+**Purpose:**
+
+To investigate the association between somatic mutation status and gene expression profiles in the TCGA-BRCA cohort.
+
+TP53 and PIK3CA mutation status were used to classify patients into mutated and wild-type groups. Exploratory analysis using PCA and sample-to-sample distance heatmaps was performed, followed by differential gene expression analysis to identify genes associated with each mutation status.
+
+**Output:**
+
+Exploratory visualisations of gene expression patterns and significantly differentially expressed genes, for TP53 and PIK3CA mutation groups. Pathway enrichment analysis will be included as part of the downstream analysis.

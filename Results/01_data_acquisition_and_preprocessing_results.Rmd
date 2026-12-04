@@ -1,0 +1,52 @@
+---
+title: "TCGA-BRCA Integrative Multi-Omics Analysis"
+output:
+  html_document:
+    theme: cosmo
+    highlight: textmate
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: false
+    code_folding: show
+    df_print: paged
+    css: style.css
+---
+
+# TCGA-BRCA Integrative Multi-Omics Analysis
+## Results and Data Summary
+
+## 1. Data Acquisition and Preprocessing
+
+### 1.1 GDC Data Availability and Patient Selection
+
+Initial GDC queries were performed to retrieve the four selected data types from the TCGA-BRCA project.
+
+The initial number of files returned by each query and the number retained after filtering are summarized below.
+
+| Data type | Initial files | Files retained |
+|---|---:|---:|
+| Clinical | 2,288 | 834 |
+| Gene expression | 1,231 | 790 |
+| RPPA | 919 | 780 |
+| Somatic mutation | 992 | 797 |
+
+
+Patient identifiers were matched across all four data types to identify a common cohort of **780 unique patients** for subsequent multi-omics analysis.
+
+**Key outcome:** A common cohort of 780 patients was identified across the genomic, transcriptomic, proteomic, and clinical datasets.
+
+### 1.2 Dataset Preparation
+
+The dimensions of the prepared datasets were as follows:
+
+| Dataset | Rows | Columns |
+|---|---:|---:|
+| Somatic mutation | 66,296 | 140 |
+| Gene expression | 60,660 | 790 |
+| RPPA | 487 | 785 |
+| Clinical | 834 | 114 |
+
+The prepared datasets represent the four biological layers required for downstream analysis.
+
+**Note:** The rows and columns have different meanings across datasets. For example, mutation data are organized as mutation records, whereas gene expression and RPPA data are organized as molecular features across samples. Therefore, these dimensions should not be interpreted as directly comparable patient counts.

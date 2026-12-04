@@ -1,0 +1,306 @@
+---
+title: "TCGA-BRCA Integrative Multi-Omics Analysis"
+output:
+  html_document:
+    theme: journal
+    highlight: textmate
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: false
+    code_folding: show
+    df_print: paged
+    css: style.css
+---
+
+## 3. Mutation–Expression Integration
+
+The association between somatic mutation status and gene expression profiles was investigated for TP53 and PIK3CA. Patients were classified into mutated and wild-type groups for each gene, followed by exploratory gene expression analysis and differential gene expression analysis.
+
+### 3.1 Exploratory Analysis of Gene Expression Profiles
+
+Principal Component Analysis (PCA) and sample-to-sample distance heatmaps were generated using variance-stabilised gene expression data to examine overall expression patterns and sample similarities according to mutation status.
+
+#### 3.1.1 Principal Component Analysis
+
+**Figure 3.** PCA of samples grouped according to TP53 mutation status.
+
+![PCA based on TP53 mutation status](Plots/pca_plot_tp53.png)
+**Figure 4.** PCA of samples grouped according to PIK3CA mutation status.
+
+![PCA based on PIK3CA mutation status](Plots/pca_plot_pik3ca.png)
+
+For both TP53 and PIK3CA, mutated and wild-type samples showed substantial overlap in the PCA plots, with no clear separation between the two groups along the first two principal components. Although some mutated samples appeared concentrated in certain regions, distinct clustering based on mutation status was not observed.
+
+
+#### 3.1.2 Sample-to-Sample Distance Heatmaps
+
+
+Sample-to-sample distance heatmaps were generated to examine similarities between the overall gene expression profiles of individual samples.
+
+**Figure 5.** Sample-to-sample distance heatmap based on TP53 mutation status.
+
+
+![](Plots/PIK3CA_sample_distance_heatmap.png)
+
+
+**Figure 6.** Sample-to-sample distance heatmap based on PIK3CA mutation status.
+
+![](Plots/TP53_sample_distance_heatmap.png)
+
+
+Both heatmaps showed clustering of samples based on expression-profile similarities. However, mutated and wild-type samples were distributed across multiple clusters rather than forming clearly separated groups. This indicates that the observed sample clustering was not strongly associated with TP53 or PIK3CA mutation status.
+
+
+### 3.2 Differential Gene Expression Analysis
+
+Differential gene expression analysis was performed using DESeq2 to identify genes associated with TP53 and PIK3CA mutation status. Mutated samples were compared against wild-type samples for each gene.
+
+Genes with an absolute log2 fold change greater than 1 and an adjusted p-value below 0.05 were considered significantly differentially expressed. 
+Here positive log2 fold change indicates upregulation in the mutation group as compared to WT group.
+
+
+
+#### 3.2.1 Sample Distribution Across Mutation Groups
+
+The number of samples included in each mutation-status group is summarised below.
+
+| Gene | Mutated Samples | Wild-Type Samples |
+|---|---:|---:|
+| TP53 | 278  | 502 |
+| PIK3CA | 267 | 513 |
+
+
+#### 3.2.2 Summary of Differentially Expressed Genes
+
+The number of significantly differentially expressed genes identified in each comparison is summarised below.
+
+| Mutation Status | Total Significant DEGs | Upregulated Genes | Downregulated Genes |
+|---|---:|---:|---:|
+| TP53 | 2,102 | 1,284 | 818 |
+| PIK3CA | 618 | 65 | 553 |
+
+
+The TP53 comparison identified 2,102 significant DEGs, with a greater number of upregulated genes (1,284) than downregulated genes (818).
+
+The PIK3CA comparison identified 618 significant DEGs, with downregulated genes (553) substantially outnumbering upregulated genes (65).
+
+
+#### 3.2.3 Top 10 Upregulated Genes
+
+
+The top 10 upregulated genes from each comparison were selected based on their adjusted p-values.
+
+**Table 1.** Top 10 upregulated genes associated with TP53 mutation status.
+
+
+| Gene (Ensembl ID) | Gene (Symbol) | log2 Fold Change | Adjusted p-value |
+|---|---|---:|---:|
+| ENSG00000287853.1 | AL031668.2 | 4.142694 | 5.470210e-163 |
+| ENSG00000204248.11 | COL11A2 | 3.188433 | 4.946638e-124 |
+| ENSG00000156219.17 | ART3 | 4.703875 | 1.397147e-113 |
+| ENSG00000186832.9 | KRT16 | 4.347873 | 5.345614e-110 |
+| ENSG00000166535.20 | A2ML1 | 4.222828 | 5.526844e-110 |
+| ENSG00000135069.14 | PSAT1 | 2.996559 | 4.506583e-105 |
+| ENSG00000203688.6 | LINC02487 | 4.009824 | 1.477094e-103 |
+| ENSG00000136928.7 | GABBR2 | 4.637434 | 2.069099e-103 |
+| ENSG00000142449.13 | FBN3 | 3.410196 | 1.002795e-94 |
+| ENSG00000204531.20 | POU5F1 | 2.022796 | 1.557317e-93 |
+
+
+**Table 2.** Top 10 upregulated genes associated with PIK3CA mutation status.
+
+
+| Gene (Ensembl ID) | Gene (Symbol) | log2 Fold Change | Adjusted p-value |
+|---|---|---:|---:|
+| ENSG00000101441.4 | CST4 | 2.306717 | 1.073695e-24 |
+| ENSG00000188869.13 | TMC3 | 1.760817 | 5.737890e-23 |
+| ENSG00000225154.2 | TUBAP9 | 1.888842 | 2.091038e-18 |
+| ENSG00000080493.18 | SLC4A4 | 1.328704 | 2.174492e-18 |
+| ENSG00000165966.16 | PDZRN4 | 1.441283 | 9.050114e-18 |
+| ENSG00000164404.8 | GDF9 | 1.080944 | 1.356876e-17 |
+| ENSG00000163263.7 | C1orf189 | 1.046207 | 3.001114e-17 |
+| ENSG00000136542.9 | GALNT5 | 1.146070 | 1.137814e-16 |
+| ENSG00000286502.1 | AL645768.1 | 1.354429 | 2.438684e-15 |
+| ENSG00000204338.8 | CYP21A1P | 1.096028 | 9.603992e-15 |
+
+
+#### 3.2.4 Top 10 Downregulated Genes
+
+The top 10 downregulated genes from each comparison were selected based on their adjusted p-values.
+
+
+**Table 3.** Top 10 downregulated genes associated with TP53 mutation status.
+
+| Gene (Ensembl ID) | Gene (Symbol) | log2 Fold Change | Adjusted p-value |
+|---|---|---:|---:|
+| ENSG00000170893.4 | TRH | -5.376611 | 2.270859e-125 |
+| ENSG00000251095.7 | AC093866.1 | -3.561373 | 4.246597e-114 |
+| ENSG00000153002.12 | CPB1 | -5.659425 | 1.430721e-96 |
+| ENSG00000144891.18 | AGTR1 | -3.549839 | 1.344922e-94 |
+| ENSG00000070193.5 | FGF10 | -3.509218 | 6.062167e-92 |
+| ENSG00000204740.11 | MALRD1 | -4.079304 | 2.508003e-91 |
+| ENSG00000251141.6 | MRPS30-DT | -3.415033 | 5.346444e-88 |
+| ENSG00000188869.13 | TMC3 | -3.253682 | 1.075499e-84 |
+| ENSG00000175356.14 | SCUBE2 | -2.698462 | 2.574822e-74 |
+| ENSG00000138613.14 | APH1B | -1.062431 | 1.247904e-73 |
+
+
+**Table 4.** Top 10 downregulated genes associated with PIK3CA mutation status.
+
+
+| Gene (Ensembl ID) | Gene (Symbol) | log2 Fold Change | Adjusted p-value |
+|---|---|---:|---:|
+| ENSG00000089199.10 | CHGB | -5.688742 | 8.190916e-111 |
+| ENSG00000203688.6 | LINC02487 | -3.675374 | 1.835296e-87 |
+| ENSG00000167614.14 | TTYH1 | -3.386585 | 1.769324e-84 |
+| ENSG00000280916.2 | FOXCUT | -4.286502 | 1.846166e-80 |
+| ENSG00000156219.17 | ART3 | -4.141276 | 2.257009e-77 |
+| ENSG00000164106.8 | SCRG1 | -3.017383 | 1.596645e-67 |
+| ENSG00000175426.11 | PCSK1 | -3.378912 | 1.766459e-66 |
+| ENSG00000272620.2 | AFAP1-AS1 | -3.348827 | 1.370484e-62 |
+| ENSG00000102854.16 | MSLN | -3.625687 | 1.686123e-60 |
+| ENSG00000187122.17 | SLIT1 | -2.726087 | 6.208677e-59 |
+
+
+
+### 3.3 Cis Association Analysis of TP53 and PIK3CA
+
+To investigate whether mutation status was associated with changes in the expression of the respective genes, the differential expression results of TP53 and PIK3CA were examined separately.
+
+The results are summarised below:
+
+| Gene | Base Mean | Log2 Fold Change | P-value | Adjusted P-value |
+|---|---:|---:|---:|---:|
+| TP53 | 4918.820 | 0.109 | 0.0696 | 0.0898 |
+| PIK3CA | 2308.297 | -0.034 | 0.4659 | 0.5671 |
+
+
+- **TP53:** Showed a very small positive log2 fold change, indicating slightly higher expression in TP53-mutated patients compared with the wild-type group. However, this difference was not statistically significant (adjusted p-value = 0.0898).
+
+
+- **PIK3CA:** Showed a very small negative log2 fold change, indicating slightly lower expression in PIK3CA-mutated patients. This difference was also not statistically significant (adjusted p-value = 0.5671).
+
+
+#### **3.2.5 Summary**
+
+Differential gene expression analysis identified distinct sets of genes associated with TP53 and PIK3CA mutation status. The TP53 comparison showed a greater number of significant DEGs, with upregulated genes predominating. In contrast, the PIK3CA comparison showed fewer significant DEGs, with downregulated genes predominating. Both TP53 and PIK3CA genes showed negligible expression changes accross their respective mutation conditions. The differentially expressed gene sets were considered for subsequent pathway enrichment analysis to investigate the biological processes and pathways associated with each mutation status.
+
+
+
+
+
+### **3.4 Functional Enrichment Analysis**
+
+Gene Ontology (GO) Biological Process enrichment analysis was performed using clusterProfiler to identify biological processes overrepresented among the significantly upregulated and downregulated genes in the TP53 and PIK3CA comparisons.
+
+Enriched terms were considered significant based on an adjusted p-value threshold of 0.05.
+
+
+#### 3.4.1 Summary of GO Enrichment Results
+
+The number of significantly enriched Biological Process terms identified in each gene set is summarised below.
+
+
+| Mutation Status | Upregulated Gene Sets | Downregulated Gene Sets |
+|---|---:|---:|
+| TP53 | 84 | 170 |
+| PIK3CA | 6 | 63 |
+
+TP53 showed a greater number of enriched biological processes in both upregulated and downregulated gene sets compared with PIK3CA.
+
+
+#### 3.4.2 GO Enrichment: TP53
+
+**A. Upregulated genes**
+
+A total of 84 enriched Biological Process terms were identified among the TP53-associated upregulated genes.
+
+The leading terms included:
+
+- Immunoglobulin-mediated immune response
+- B cell-mediated immunity
+- Keratinization
+- Antimicrobial humoral response
+- Lymphocyte-mediated immunity
+- Epidermis development
+
+
+**Figure 7.** GO Biological Process enrichment of TP53-associated upregulated genes.
+
+![](Plots/tp53_up_dotplot.png)
+
+
+**B. Downregulated genes**
+
+A total of 170 enriched Biological Process terms were identified among the TP53-associated downregulated genes.
+
+
+The leading terms included:
+
+- Regulation of membrane potential
+- Regulation of hormone levels
+- Circulatory system process
+- Signal release
+- Sensory perception
+- Hormone secretion
+
+
+**Figure 8.** GO Biological Process enrichment of TP53-associated downregulated genes.
+
+![](Plots/tp53_down_dotplot.png)
+
+#### 3.4.3 GO Enrichment: PIK3CA
+
+**A. Upregulated genes**
+
+
+A total of 6 enriched Biological Process terms were reported among the PIK3CA-associated upregulated genes.
+
+The displayed enrichment results included processes related to:
+
+
+- Arachidonate metabolic process
+- Unsaturated fatty acid metabolic process
+- Long-chain fatty acid metabolic process
+- Icosanoid metabolic process
+- Olefinic compound metabolic process
+- Medium-chain fatty acid metabolic process
+
+
+**Figure 9.** GO Biological Process enrichment of PIK3CA-associated upregulated genes.
+
+![](Plots/pik3ca_up_dotplot.png)
+
+
+**B. Downregulated genes**
+
+A total of 63 enriched Biological Process terms were identified among the PIK3CA-associated downregulated genes.
+
+The leading terms included:
+
+- Keratinization
+- Epidermis development
+- Keratinocyte differentiation
+- Epidermal cell differentiation
+- Intermediate filament organization
+- Skin development
+
+
+
+**Figure 10.** GO Biological Process enrichment of PIK3CA-associated downregulated genes.
+
+
+![](Plots/pik3ca_down_dotplot.png)
+
+
+
+#### **3.4.4 Summary**
+
+GO Biological Process enrichment analysis identified different patterns of enriched biological processes between the TP53 and PIK3CA comparisons.
+
+For TP53, the upregulated gene set showed enrichment of immune-related processes, including B cell-mediated immunity and humoral immune responses. The downregulated gene set showed enrichment of processes related to membrane potential regulation, hormone secretion, sensory perception and neuronal signalling.
+
+For PIK3CA, the upregulated gene set showed enrichment of lipid and fatty acid metabolic processes, particularly arachidonate and unsaturated fatty acid metabolism. The downregulated gene set showed enrichment of processes associated with keratinization, epidermal development and intermediate filament organization.
+
+These findings provide an overview of the biological processes associated with the expression differences observed between mutated and wild-type samples.
