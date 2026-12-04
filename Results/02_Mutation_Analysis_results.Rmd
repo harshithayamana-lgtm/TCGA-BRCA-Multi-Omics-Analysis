@@ -31,7 +31,7 @@ The number of mutation records identified for each selected gene was calculated 
 
 **Figure 1.** Distribution of mutation records across the five selected genes.
 
-![Mutation records across selected genes](Plots/mutation_frequency_plot.png)
+![Mutation records across selected genes](https://github.com/harshithayamana-lgtm/TCGA-BRCA-Multi-Omics-Analysis/blob/2fb897e7b66bdd7be1ad7c364638ed8c6b43c677/Results/Plots/mutation_frequency_plot.png)
 
 ### 2.2 Number of Patients Carrying Mutations
 
