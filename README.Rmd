@@ -134,4 +134,4 @@ The significant mRNA–protein correlations, including correlation coefficients 
 
 For a detailed explanation of the repository structure and the contents of each folder, refer to the [Project Guide](PROJECT_GUIDE.Rmd).
 
-For a formatted and consolidated view of the analytical results and biological interpretations, refer to the HTML reports available in the `HTML_files/` directory.
+For a more convenient reading experience, the compiled HTML reports present in the [Project Website](https://harshithayamana-lgtm.github.io/TCGA-BRCA-Multi-Omics-Analysis/) are recommended.
