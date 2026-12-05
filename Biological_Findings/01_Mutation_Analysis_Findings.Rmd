@@ -1,0 +1,55 @@
+---
+title: "TCGA-BRCA Integrative Multi-Omics Analysis"
+output:
+  html_document:
+    theme: journal
+    highlight: textmate
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: false
+    code_folding: show
+    df_print: paged
+    css: ../Results/style.css
+---
+
+## 1. Biological Interpretation of Somatic Mutation Analysis
+
+### 1.1 High Mutation Frequency of PIK3CA and TP53
+
+PIK3CA and TP53 showed the highest mutation frequencies among the five selected genes in the analysed TCGA-BRCA cohort.
+
+- **PIK3CA** encodes the catalytic subunit of phosphatidylinositol 3-kinase (PI3K), which is involved in the PI3K–AKT–mTOR signalling pathway. Activating mutations in PIK3CA can lead to increased signalling associated with cell growth, proliferation and survival.
+
+- **TP53** encodes the tumour suppressor protein p53, which plays an important role in DNA damage response, cell-cycle regulation and apoptosis. Mutations that impair p53 function can compromise these protective mechanisms and contribute to tumour development.
+
+The relatively high mutation frequencies of these genes are consistent with their established involvement in breast cancer biology.
+
+However, these findings indicate their prevalence within the analysed cohort and do not independently establish that these mutations caused the development of breast cancer.
+
+### 1.2 Difference Between Mutation Records and Mutated Patients
+
+Although PIK3CA had more mutation records (304) than TP53 (291), TP53 mutations were observed in a greater number of distinct patients (278 compared with 267 for PIK3CA).
+
+This difference suggests that multiple mutation records may be present in some patients, particularly for PIK3CA. Such records could represent multiple distinct variants within the same tumour, although variant-level inspection would be required to confirm this.
+
+The presence of multiple distinct mutations in a gene within an individual tumour may reflect tumour heterogeneity or the accumulation of additional genetic alterations. However, these possibilities cannot be established from mutation frequency counts alone.
+
+### 1.3 Lower Mutation Frequency of BRCA1 and BRCA2
+
+BRCA1 and BRCA2 showed considerably fewer mutation records compared with PIK3CA and TP53, with 18 and 20 records, respectively.
+
+BRCA1 and BRCA2 are tumour suppressor genes involved in homologous recombination-mediated DNA repair. Inherited pathogenic variants in these genes are associated with increased susceptibility to breast and ovarian cancers. However, hereditary breast cancer accounts for only a minority of breast cancer cases( only about 5% to 10% cases ), and most breast cancers are not caused by inherited genetic variants.
+
+Our mutation dataset comes from the somatic mutation analysis workflow. Somatic mutations are those which are acquired in tumour cells, whereas hereditary BRCA mutations are germline variants inherited from parents.Thus we cannot determine the prevalence of hereditary BRCA1/BRCA2 mutations, because that would require germline mutation data.
+
+Therefore, the relatively low BRCA1 and BRCA2 mutation counts observed here are expected and cannot be used to indicate that these genes are unimportant in  breast cancer. These findings should instead be interpreted as the frequency of BRCA1 and BRCA2 alterations detected in the analysed somatic mutation dataset.
+
+
+### 1.4 Overall Biological Interpretation
+
+The somatic mutation analysis identified PIK3CA and TP53 as the most frequently altered genes among the five selected genes in the TCGA-BRCA cohort. Their established roles in PI3K signalling, tumour suppression and cellular regulation provide biological context for their frequent occurrence in breast cancer.
+
+The lower mutation frequencies observed for BRCA1 and BRCA2 do not diminish their importance in hereditary breast cancer, particularly because the current analysis is based on somatic rather than germline mutation data.
+
+Overall, this analysis provides an overview of the distribution of selected cancer-associated mutations in the cohort and establishes a basis for investigating how mutation status relates to downstream molecular changes.

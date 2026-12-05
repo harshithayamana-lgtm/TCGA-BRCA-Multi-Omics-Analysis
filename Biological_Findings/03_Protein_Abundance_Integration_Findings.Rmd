@@ -1,0 +1,45 @@
+---
+title: "TCGA-BRCA Integrative Multi-Omics Analysis"
+output:
+  html_document:
+    theme: journal
+    highlight: textmate
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: false
+    code_folding: show
+    df_print: paged
+    css: ../Results/style.css
+---
+
+## 3. Biological Interpretation of Protein Abundance Integration
+
+### 3.1 Association Between mRNA Expression and Protein Abundance
+
+For the Spearman's rank correlation analysis, Out of the 155 genes analysed, 133 showed statistically significant correlations, out of which 130 exhibited positive correlations, whereas only 3 showed negative correlations.
+
+The predominance of positive correlations suggests that, for most of the genes examined, higher mRNA expression was associated with higher corresponding protein abundance, while lower expression was generally associated with lower protein abundance.
+
+This observation is consistent with the expected relationship between transcription and translation, as increased transcript availability can support greater protein production. However, mRNA abundance does not always directly correspond to protein abundance because protein levels are also influenced by several additional regulatory mechanisms, including translational efficiency, protein degradation, post-translational modifications etc.
+
+The relatively weak negative correlations further suggest that inverse relationships between mRNA expression and protein abundance were uncommon among the genes examined.
+
+Overall, these findings indicate a strong positive association between transcript-level expression and corresponding protein abundance for most of the measured genes in this TCGA-BRCA cohort.
+
+
+### 3.2 Association Between Mutation Status and Protein Abundance
+
+The Wilcoxon rank-sum test was used to identify differences in protein abundance distributions between TP53-mutated and wild-type patients, and separately between PIK3CA-mutated and wild-type patients.
+
+The protein abundance comparisons revealed that mutation status was associated with differences in the abundance of multiple proteins in the cohort.
+
+The analysis identified:
+
+- TP53: 95 out of 155 proteins (61.3%) showed statistically significant differences in abundance between mutated and wild-type groups.
+- PIK3CA: 50 out of 155 proteins (32.3%) showed statistically significant differences in abundance between mutated and wild-type groups.
+
+A greater number of significant protein abundance differences were identified for TP53 mutation status (95 proteins) than for PIK3CA mutation status (50 proteins). This indicates that TP53 mutation status was associated with a broader set of protein abundance differences under the statistical criteria used in this analysis. However, this does not necessarily establish a greater functional impact of TP53 mutations, as the number of significant proteins can also be influenced by sample variability, group sizes and other clinical or molecular characteristics.
+
+Importantly, these comparisons were performed between patients who all had breast cancer, rather than between cancer patients and healthy individuals. Therefore, the observed differences represent variations in protein abundance associated with mutation status within the cancer cohort. They should not be interpreted as evidence that these proteins are universally increased or decreased in breast cancer.
+

@@ -2,7 +2,7 @@
 title: "TCGA-BRCA Integrative Multi-Omics Analysis"
 output:
   html_document:
-    theme: cosmo
+    theme: journal
     highlight: textmate
     toc: true
     toc_depth: 3
@@ -10,10 +10,11 @@ output:
     number_sections: false
     code_folding: show
     df_print: paged
-    css: style.css
+    css: ../style.css
 ---
 
 # TCGA-BRCA Integrative Multi-Omics Analysis
+
 ## Results and Data Summary
 
 ## 1. Data Acquisition and Preprocessing

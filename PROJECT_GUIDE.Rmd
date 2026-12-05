@@ -1,0 +1,65 @@
+---
+title: "Project Guide"
+subtitle: "TCGA-BRCA Integrative Multi-Omics Analysis"
+output:
+  html_document:
+    theme: journal
+    highlight: textmate
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: false
+    code_folding: show
+    df_print: paged
+    css: Results/style.css
+---
+
+
+# 1. Analysis Environment
+
+All data processing, statistical analyses and visualizations in this project were performed using **R**. The analyses were conducted using **R [4.6.0]** in **RStudio [‘2026.5.1.225’]**.
+
+# 2. Repository Structure
+
+This repository is organised into four main folders and a README file to make the project easier to navigate. Each folder serves a specific purpose as mentioned below;
+
+|     Directory/File     |
+|------------------------|
+| `README.md`            | 
+| `R_scripts/`           | 
+| `Results/`             |
+| `Biological_findings/` |
+| `HTML_files/`          | 
+
+
+# 3. Project Contents
+
+## README.md/
+
+Introduces the project, describes the datasets used, explains data acquisition and provides an overview of the analytical workflow.
+
+## R_scripts/
+
+Contains the detailed R code used at each stage of the project, including data acquisition, preprocessing and all of the analysis and integration of the data 
+
+## Results/
+
+This folder is further divided into two subfolders:
+
+- **`Data/`**: Contains the results obtained at each stage of the analysis, including statistical summaries, result tables and other relevant analytical outputs. These results are documented in R Markdown format and presented descriptively, without further biological interpretation.
+
+- **`Plots/`**: Contains the visualizations generated during the analysis in PNG format. These are provided separately for convenient viewing and access, also for when plots may not be visible in the Markdown files.
+
+## Biological_findings/
+
+Contains the biological interpretation of the analytical results. This section discusses the biological relevance of the observed patterns and connects the findings across different molecular layers. The interpretations are documented separately from the statistical results in R Markdown format.
+
+## HTML_files/
+
+Contains the knitted HTML versions of the README.md and all the analysis results and biological findings. These files provide a more structured and convenient way to view the reports, with rendered tables, plots and formatted content.
+
+# 4. Recommended Navigation
+
+Readers are encouraged to begin with `README.md` for an introduction to the project and its analytical workflow.
+
+For a more convenient reading experience, the compiled HTML reports in `HTML_files/` are recommended.

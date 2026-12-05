@@ -1,0 +1,124 @@
+---
+title: "TCGA-BRCA Integrative Multi-Omics Analysis"
+output:
+  html_document:
+    theme: journal
+    highlight: textmate
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: false
+    code_folding: show
+    df_print: paged
+    css: ../style.css
+---
+## 4. Integration of Gene Expression and Protein Abundance
+
+### 4.1 Preparation of Matched mRNA Expression and Protein Abundance Matrices
+
+Gene expression and RPPA protein abundance data were integrated using matching gene symbols and patient identifiers.
+
+Following filtering, including the removal of genes with no available protein abundance measurements across any sample, the final matrices contained:
+
+| Matrix | Genes | Patients |
+|---|---:|---:|
+| Gene expression | 155 | 780 |
+| Protein abundance | 155 | 780 |
+
+Both matrices had identical gene and patient ordering, ensuring that corresponding expression and protein abundance measurements were aligned for downstream analysis.
+
+### 4.2 Spearman Correlation Analysis
+
+Spearman's rank correlation was performed to investigate the association between mRNA expression and corresponding protein abundance for each of the 155 matched genes across the 780 patients.
+
+P-values were adjusted for multiple testing using the Benjamini–Hochberg method. Correlations with an adjusted p-value < 0.05 were considered statistically significant.
+
+**Results:**
+
+- A total of 133 genes showed statistically significant mRNA–protein correlations.
+- 130 genes exhibited positive correlations.
+- 3 genes exhibited negative correlations.
+
+Positive correlations indicate that higher mRNA expression tends to be associated with higher protein abundance, whereas negative correlations indicate an inverse association.
+
+
+### 4.3 Visualization of the Correlation Results
+
+
+#### 4.3.1 Top 10 Correlated Genes
+
+The top 10 genes showing the strongest correlations between mRNA expression and protein abundance based on the lowest adjusted p-values, were selected for further visualization.
+
+A bar plot was generated to display these genes based on their correlation coefficients, providing a comparison of the strength and direction of the observed associations.
+
+![Top 10 correlated genes](../Plots/Top10_mRNA_Protein_Correlations.png)
+
+#### 4.3.2 Relationship Between mRNA Expression and Protein Abundance
+
+Scatter plots were generated for the selected 10 genes to examine the distribution of mRNA expression and corresponding protein abundance values across the matched samples.
+
+
+
+![mRNA Expression vs Protein Abundance](../Plots/Top10_mRNA_Protein_Scatterplots.png)
+Across the selected genes, the scatter plots generally demonstrate positive associations between mRNA expression and protein abundance. As expression levels increase, protein abundance also tends to increase. However, the strength and shape of these relationships vary between genes. Some genes, such as BCL2 and PLK1, display relatively consistent increasing trends, whereas others, including AR, GATA3 and FOXM1, show more pronounced nonlinear patterns.
+
+Overall, the scatter plots provide a gene-wise visualization of the relationship between transcript abundance and protein abundance, highlighting differences in the observed correlation patterns across the selected genes.
+
+
+### 4.4 Association Between Mutation Status and Protein Abundance
+
+To investigate whether somatic mutations were associated with changes in protein abundance, the protein levels were compared between mutated and wild-type (WT) patient groups separately for TP53 and PIK3CA.
+
+The analysis included all 155 protein targets available in the filtered RPPA abundance matrix. A Wilcoxon rank-sum test was performed for each protein to compare abundance between the two mutation groups. P-values were adjusted for multiple testing using the Benjamini–Hochberg method, and proteins with an adjusted p-value < 0.05 were considered statistically significant.
+
+#### 4.4.1 TP53 Mutation and Protein Abundance
+
+Out of the 155 proteins analysed, 95 proteins showed statistically significant differences in median abundance between TP53-mutated and WT patient groups.
+
+The top 10 proteins ranked by adjusted p-value are presented below.
+
+| Protein | Median (Mutated) | Median (WT) | Median Difference | Adjusted P-value |
+|---|---:|---:|---:|---:|
+| ASNS | 0.1642 | -0.4133 | 0.5774 | 0 |
+| PHGDH | 0.2006 | -0.2393 | 0.4399 | 0 |
+| FOXM1 | 0.0610 | -0.3272 | 0.3883 | 0 |
+| MSH6 | -0.1194 | -0.4967 | 0.3773 | 0 |
+| PLK1 | 0.3978 | -0.2762 | 0.6740 | 0 |
+| GATA3 | 0.7866 | 2.2341 | -1.4475 | 8.26 × 10⁻³⁶ |
+| INPP4B | 0.4656 | 1.4702 | -1.0046 | 8.67 × 10⁻³⁶ |
+| BCL2 | 0.0764 | 0.7911 | -0.7147 | 3.61 × 10⁻³¹ |
+| PREX1 | 0.4276 | 1.0458 | -0.6182 | 3.32 × 10⁻¹⁹ |
+| AR | 0.4735 | 1.2596 | -0.7860 | 1.20 × 10⁻¹⁷ |
+
+**Observations:**
+
+- Overall, 61.3% of total proteins were significantly different in median abundance. 
+- ASNS, PHGDH, FOXM1, MSH6 and PLK1 showed higher median protein abundance in TP53-mutated patients compared with WT patients.
+- GATA3, INPP4B, BCL2, PREX1 and AR showed lower median abundance in the mutated group.
+
+#### 4.4.2 PIK3CA Mutation and Protein Abundance
+
+For PIK3CA, 50 out of the 155 proteins analysed showed statistically significant differences in median abundance between mutated and WT patient groups.
+
+The top 10 proteins ranked by adjusted p-value are presented below.
+
+| Protein | Median (Mutated) | Median (WT) | Median Difference | Adjusted P-value |
+|---|---:|---:|---:|---:|
+| FOXM1 | -0.3574 | -0.0915 | -0.2659 | 9.53 × 10⁻¹⁵ |
+| AR | 1.3889 | 0.8040 | 0.5849 | 5.16 × 10⁻¹⁴ |
+| ASNS | -0.4337 | -0.1400 | -0.2936 | 3.75 × 10⁻¹⁰ |
+| PLK1 | -0.2892 | 0.0378 | -0.3270 | 6.78 × 10⁻⁸ |
+| RRM2 | -0.1618 | -0.0042 | -0.1577 | 4.46 × 10⁻⁷ |
+| TRIP13 | -0.1006 | 0.0307 | -0.1313 | 6.67 × 10⁻⁷ |
+| CDK1 | -0.1995 | -0.1193 | -0.0802 | 9.87 × 10⁻⁷ |
+| PTEN | 0.2597 | 0.0889 | 0.1708 | 1.14 × 10⁻⁶ |
+| MSH2 | -0.2769 | -0.1435 | -0.1333 | 1.55 × 10⁻⁶ |
+| MSH6 | -0.5208 | -0.2988 | -0.2220 | 2.24 × 10⁻⁶ |
+
+**Observations:**
+
+- Overall, 32.25% of total proteins were significantly different in median abundance. 
+- FOXM1, ASNS, PLK1, RRM2, TRIP13, CDK1, MSH2 and MSH6 showed lower median abundance in PIK3CA-mutated patients.
+- AR and PTEN showed higher median abundance in the mutated group.
+
+

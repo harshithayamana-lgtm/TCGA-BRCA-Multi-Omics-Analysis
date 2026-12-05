@@ -1,4 +1,17 @@
-
+---
+title: "TCGA-BRCA Integrative Multi-Omics Analysis"
+output:
+  html_document:
+    theme: journal
+    highlight: textmate
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: false
+    code_folding: show
+    df_print: paged
+    css: Results/style.css
+---
 # Integrative Multi-Omics Analysis of Breast Cancer Using TCGA-BRCA
 
 **Independent Bioinformatics Project**
@@ -58,6 +71,8 @@ The downloaded TCGA-BRCA datasets and their associated metadata, restricted to t
 
 To prepare the downloaded TCGA-BRCA datasets for downstream analysis.
 
+**Workflow**
+
 The downloaded datasets were processed and the prepared datasets were inspected to understand their structure and dimensions before proceeding with individual analyses.
 
 **Output:**
@@ -72,11 +87,13 @@ Four prepared datasets representing the genomic, transcriptomic, proteomic, and 
 
 To investigate somatic mutation patterns in selected breast cancer-associated genes within the TCGA-BRCA cohort.
 
-Five breast cancer-associated genes (TP53, PIK3CA, BRCA1, BRCA2, and PTEN) were selected based on their biological relevance.
+**Workflow**
+
+Five breast cancer-associated genes (TP53, PIK3CA, BRCA1, BRCA2, and PTEN) were selected based on their biological relevance. The mutation patterns of these genes were then studied to analyze the number of mutation records identified for each selected gene and the number of distinct patients carrying mutations in each selected gene
 
 **Output:**
 
-An overview of mutation patterns across the selected genes, including mutation frequencies and the number of patients carrying mutations in each gene.
+An overview and visualization of mutation patterns across the selected genes, including mutation frequencies and the number of patients carrying mutations in each gene.
 
 ### 2.4 Mutation–Expression Integration
 
@@ -86,8 +103,35 @@ An overview of mutation patterns across the selected genes, including mutation f
 
 To investigate the association between somatic mutation status and gene expression profiles in the TCGA-BRCA cohort.
 
-TP53 and PIK3CA mutation status were used to classify patients into mutated and wild-type groups. Exploratory analysis using PCA and sample-to-sample distance heatmaps was performed, followed by differential gene expression analysis to identify genes associated with each mutation status.
+**Workflow**
+
+TP53 and PIK3CA mutation status were used to classify patients into mutated and wild-type groups. Exploratory analysis using PCA and sample-to-sample distance heatmaps was performed.This was followed by differential gene expression analysis to identify genes associated with each mutation status. Pathway enrichment analysis was also conducted as part of downstream analysis to understand if certain functions are more represented in the mutated samples as compared to the wild-type samples.
 
 **Output:**
 
-Exploratory visualisations of gene expression patterns and significantly differentially expressed genes, for TP53 and PIK3CA mutation groups. Pathway enrichment analysis will be included as part of the downstream analysis.
+Exploratory visualisations of gene expression patterns and significantly differentially expressed genes, for TP53 and PIK3CA mutation groups. Pathway enrichment analysis produced Dot plots / Bubble plots for both the genes.
+
+### 2.5 Protein Abundance Integration
+
+**Script:** 05_protein_abundance_integration.R
+
+**Purpose:**
+
+To integrate protein abundance with gene expression and mutation data. The relationship between gene expression and protein abundance was studied and protein abundance differences associated with somatic mutation status were identified in the TCGA-BRCA cohort.
+
+**Workflow**
+
+Spearman correlation analysis was performed to identify associations between the expression of individual genes and their corresponding protein abundance.
+
+Additionally, TP53 and PIK3CA mutation status were used to classify patients into mutated and wild-type groups. Protein abundance was compared between these groups using the Wilcoxon rank-sum test, to identify significantly associated protein targets.
+
+Output:
+
+The significant mRNA–protein correlations, including correlation coefficients and adjusted p-values. Also, the Proteins showing significantly different abundance between Mutated and Wild-type groups for both TP53 and PIK3CA genes.
+
+
+## Repository Navigation
+
+For a detailed explanation of the repository structure and the contents of each folder, refer to the [Project Guide](PROJECT_GUIDE.Rmd).
+
+For a formatted and consolidated view of the analytical results and biological interpretations, refer to the HTML reports available in the `HTML_files/` directory.

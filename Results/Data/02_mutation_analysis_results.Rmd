@@ -1,0 +1,54 @@
+---
+title: "TCGA-BRCA Integrative Multi-Omics Analysis"
+output:
+  html_document:
+    theme: journal
+    highlight: textmate
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: false
+    code_folding: show
+    df_print: paged
+    css: ../style.css
+---
+
+## **2. Somatic Mutation Analysis**
+
+Somatic mutation patterns were examined in five selected breast cancer-associated genes: TP53, PIK3CA, BRCA1, BRCA2, and PTEN.
+
+### 2.1 Mutation Records Across Selected Genes
+
+The number of mutation records identified for each selected gene was calculated to compare their mutation frequencies within the analysed cohort.
+
+| Gene | Number of Mutation Records |
+|---|---:|
+| TP53 | 291 |
+| PIK3CA | 304 |
+| BRCA1 | 18 |
+| BRCA2 | 20 |
+| PTEN | 48 |
+
+**Figure 1.** Distribution of mutation records across the five selected genes.
+
+![Mutation records across selected genes](../Plots/mutation_frequency_plot.png)
+
+### 2.2 Number of Patients Carrying Mutations
+
+To assess the distribution of mutations across patients, the number of distinct patients carrying at least one mutation in each selected gene was calculated.
+
+| Gene | Number of Mutated Patients |
+|---|---:|
+| TP53 | 278 |
+| PIK3CA | 267 |
+| BRCA1 | 18 |
+| BRCA2 | 19 |
+| PTEN | 44 |
+
+**Figure 2.** Number of distinct patients carrying mutations in each selected gene.
+
+![Mutation records across selected genes](../Plots/mutated_patients_plot.png)
+
+### 2.3 Summary
+
+PIK3CA had the highest number of mutation records (304), followed by TP53 (291). However, TP53 was observed in the highest number of distinct patients (278), followed by PIK3CA (267). BRCA1, BRCA2, and PTEN had comparatively fewer mutation records and mutated patients.

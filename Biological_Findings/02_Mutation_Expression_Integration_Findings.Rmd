@@ -1,0 +1,86 @@
+---
+title: "TCGA-BRCA Integrative Multi-Omics Analysis"
+output:
+  html_document:
+    theme: journal
+    highlight: textmate
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: false
+    code_folding: show
+    df_print: paged
+    css: ../Results/style.css
+---
+
+## 2. Biological Interpretation of Mutation–Expression Integration
+
+### 2.1 Global Gene Expression Patterns
+
+PCA and sample-to-sample distance heatmaps did not reveal clear separation between mutated and wild-type patient groups for either TP53 or PIK3CA.
+
+This suggests that mutation status alone did not produce an obvious global separation of gene expression profiles in the analysed cohort. However, the absence of distinct clustering does not exclude gene-specific expression differences.
+
+### 2.2 Differences in Differential Gene Expression
+
+Differential gene expression analysis identified:
+
+- **TP53:** 2,102 significantly differentially expressed genes, including 1,284 upregulated and 818 downregulated genes.
+- **PIK3CA:** 618 significantly differentially expressed genes, including 65 upregulated and 553 downregulated genes.
+
+The larger number of differentially expressed genes in the TP53 comparison suggests broader transcriptomic differences associated with TP53 mutation status in this cohort.
+
+In contrast, the PIK3CA comparison showed a predominance of downregulated genes, indicating that the significant expression differences were more frequently associated with reduced transcript abundance in the mutated group.
+
+These patterns suggest that TP53 and PIK3CA mutation status are associated with different gene expression profiles. However, the number and direction of differentially expressed genes alone cannot establish the relative biological impact of the two mutations.
+
+
+### 2.3 Biologically Relevant Differentially Expressed Genes
+
+**TP53 mutation-associated genes**
+
+- **PSAT1:** Upregulation of PSAT1 is particularly interesting because it participates in serine biosynthesis, a metabolic pathway that supports the production of cellular building blocks required for growth and proliferation. Thus from this we can say that TP53 mutation is associated with Increased PSAT1 expression which may reflect altered cellular metabolism in TP53-mutated tumours.
+
+- **KRT16:** Upregulation of KRT16 may reflect changes in epithelial differentiation and stress-associated responses. Its expression has also been reported to differ across breast cancer molecular subtypes.
+
+- **TRH:** Downregulation of TRH may indicate changes in hormone-related gene expression assoacited with TP53 mutation.
+
+**PIK3CA mutation-associated genes**
+
+- **CST4:** CST4 encodes a cysteine protease inhibitor. Its altered expression may indicate changes in protease regulation and protein turnover.
+
+- **SLC4A4:** This gene encodes a sodium-bicarbonate transporter involved in intracellular pH regulation. Its altered expression may reflect changes in cellular ion transport and pH homeostasis.
+
+- **CHGB:** Downregulation of CHGB may reflect changes in secretory or neuroendocrine-associated gene expression, although its direct relevance to breast cancer requires further investigation.
+
+### 2.4 Cis-Association Analysis of TP53 and PIK3CA
+
+This analysis was performed to investigate whether the mutation status of TP53 and PIK3CA was associated with changes in the mRNA expression of the respective mutated genes. We observed that neither gene showed a statistically significant difference in mRNA expression between the mutated and wild-type groups.
+
+This suggest that, in this TCGA-BRCA cohort, mutation status was not significantly associated with the transcript-level abundance of the corresponding gene.
+
+This is not unexpected because the presence of a mutation does not necessarily result in an increase or decrease in the mRNA expression of that gene. Mutations can alter protein structure, stability or functional activity without substantially changing transcript abundance. Additionally, gene expression is influenced by several regulatory mechanisms, including transcription factors, epigenetic modifications, RNA processing and RNA degradation.
+
+Therefore, the absence of significant expression differences does not indicate that the mutations have no functional consequences. Rather, it suggests that their effects cannot be established through changes in the corresponding gene's mRNA abundance alone.
+
+### 2.5 Functional Enrichment Analysis of Differentially Expressed Genes
+
+The enrichment results indicated that the transcriptomic differences associated with TP53 and PIK3CA mutation status involve distinct groups of biological processes.
+
+For TP53, we observed the enrichment of immune-related processes among upregulated genes, which suggests an association between TP53 mutation status and differences in immune-related gene expression. The downregulated gene set showed enrichment of processes involving membrane potential regulation, hormone secretion and neuronal signalling, indicating additional differences in these biological functions.
+
+For PIK3CA, the enrichment of lipid and fatty acid metabolic processes among upregulated genes suggests an association with differences in cellular lipid metabolism. Meanwhile, the enrichment of keratinization, epidermal development and intermediate filament organization among downregulated genes indicates differences in epithelial differentiation and structural organization.
+
+These findings provide functional context for the observed gene expression differences. However, enrichment does not establish that these processes are directly activated or inhibited by the mutations. It indicates that genes belonging to these processes are represented more frequently than expected in the respective differentially expressed gene sets.
+
+### 2.6 Overall Biological Interpretation
+
+The integration of somatic mutation and gene expression data revealed two important observations.
+
+- Although TP53 and PIK3CA mutation status was associated with substantial differences in the expression profiles of other genes, neither gene showed a statistically significant difference in its own mRNA abundance between the mutated and wild-type groups.
+
+- The functional enrichment analysis identified different biological process patterns associated with the two mutation groups. 
+
+Overall, these findings suggest that the transcriptomic differences associated with TP53 and PIK3CA mutation status are not necessarily reflected by changes in the expression of the mutated genes themselves. Instead, the differences are observed across broader sets of genes and biological processes.
+
+However, these associations should not be interpreted as direct consequences of the mutations. Other factors, including molecular subtype, tumour composition and additional genomic alterations, may also contribute to the observed expression patterns.
