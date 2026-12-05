@@ -62,4 +62,4 @@ Contains the knitted HTML versions of the README.md and all the analysis results
 
 Readers are encouraged to begin with `README.md` for an introduction to the project and its analytical workflow.
 
-For a more convenient reading experience, the compiled HTML reports in `HTML_files/` are recommended.
+For a more convenient reading experience, the compiled HTML reports present in the [Project Website](https://harshithayamana-lgtm.github.io/TCGA-BRCA-Multi-Omics-Analysis/) are recommended.
